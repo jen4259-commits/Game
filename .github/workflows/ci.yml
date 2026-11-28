@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -28,6 +31,6 @@ jobs:
           echo "GODOT_BIN=/tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
           chmod +x "/tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
       - name: Import Godot project
-        run: "$GODOT_BIN" --headless --editor --path . --quit
+        run: $GODOT_BIN --headless --editor --path . --quit
       - name: Run main scene
-        run: "$GODOT_BIN" --headless --path . --quit-after 3
+        run: $GODOT_BIN --headless --path . --quit-after 3
